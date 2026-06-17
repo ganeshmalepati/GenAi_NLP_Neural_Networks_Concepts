@@ -1,0 +1,14 @@
+from langchain_core.prompts import PromptTemplate
+from langchain_openai import OpenAI
+api_key = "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"
+
+llm = OpenAI(api_key=api_key)
+
+template = """Sentence: {sentence}A
+Translation in {language}: """
+prompt = PromptTemplate(template=template, input_variables=["sentence", "language"])
+
+formatted_prompts = prompt.format(sentence="Google's service, offered free of charge, instantly translates words, phrases, and web pages between English and over 100 other languages.", language="Turkish")
+response = llm.invoke(formatted_prompts)
+
+print(response)
